@@ -1,0 +1,60 @@
+# ==========================================
+# Root & IDE Files
+# ==========================================
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ==========================================
+# React / Node (react-app)
+# ==========================================
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ==========================================
+# .NET / C# (Backend & reader-connector-monitor)
+# ==========================================
+[Bb]in/
+**/[Bb]in/
+[Oo]bj/
+**/[Oo]bj/
+publish/
+**/publish/
+publish.zip
+**/publish.zip
+*.pubxml
+*.publishsettings
+
+# ==========================================
+# Flutter / Android (Apk)
+# ==========================================
+.dart_tool/
+**/.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+**/build/
+android/.gradle/
+**/android/.gradle/
+android/local.properties
+**/android/local.properties
+*.apk
+*.aab
+
+# OS generated files
+Thumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+.DS_Store

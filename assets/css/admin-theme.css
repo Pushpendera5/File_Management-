@@ -1,0 +1,365 @@
+/* ==========================================================================
+   RFID File Tracking System - Government/Defence Admin Theme
+   ========================================================================== */
+
+/* 1. CSS Variables for Color Palette */
+:root {
+    --primary-bg: #0F2D52;       /* Dark Blue - Header / Authoritative */
+    --sidebar-bg: #1A365D;       /* Navy Blue - Sidebar */
+    --sidebar-hover: #2B4C7E;    /* Lighter Blue */
+    --accent-color: #4A5D23;     /* Olive Green - Success/Active */
+    --body-bg: #F4F6F9;          /* Light Gray */
+    --card-bg: #FFFFFF;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-light: #FFFFFF;
+    --border-color: #CCCCCC;
+    --danger-color: #8B0000;     /* Crimson Red - Alarms/Missing */
+    
+    --border-radius: 2px;        /* Sharp corners */
+    --sidebar-width: 250px;
+    --header-height: 60px;
+}
+
+/* 2. Global Resets & Typography */
+body {
+    font-family: 'Arial', 'Helvetica', sans-serif; /* Standard MIS Font */
+    background-color: var(--body-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--primary-bg);
+}
+
+a {
+    color: var(--primary-bg);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--sidebar-hover);
+}
+
+/* 3. Layout Structure */
+.wrapper {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* 3.1 Sidebar */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+    flex-shrink: 0;
+    height: 100vh;
+    overflow-y: auto;
+    transition: all 0.3s ease;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.sidebar.collapsed {
+    margin-left: calc(-1 * var(--sidebar-width));
+}
+
+.sidebar-header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    background-color: var(--primary-bg);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header h3 {
+    color: var(--text-light);
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    padding: 10px 0;
+    list-style: none;
+    margin: 0;
+}
+
+.sidebar-menu li.menu-header {
+    padding: 10px 15px 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #8A9BB3;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-menu li a {
+    display: block;
+    padding: 10px 15px;
+    color: rgba(255,255,255,0.8);
+    border-left: 4px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.sidebar-menu li a:hover, .sidebar-menu li.active > a {
+    background-color: rgba(255,255,255,0.05);
+    color: var(--text-light);
+    border-left-color: var(--accent-color);
+}
+
+.sidebar-menu li a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.submenu {
+    list-style: none;
+    padding-left: 0;
+    background-color: rgba(0,0,0,0.1);
+    display: none;
+}
+
+.sidebar-menu li.active .submenu {
+    display: block;
+}
+
+.submenu li a {
+    padding: 8px 15px 8px 40px;
+    font-size: 13px;
+}
+
+/* 3.2 Main Content Area */
+.main-panel {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100vh;
+}
+
+/* Header */
+.top-header {
+    height: var(--header-height);
+    background-color: var(--primary-bg);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 999;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-toggle {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 15px 0 0;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+}
+
+/* Content Body */
+.content {
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+.page-title-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.page-title-box h4 {
+    margin: 0;
+    text-transform: uppercase;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+.breadcrumb {
+    margin-bottom: 0;
+    background: transparent;
+    padding: 0;
+    font-size: 12px;
+}
+
+/* 4. Bootstrap Overrides & Components */
+.card {
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: #F8F9FA;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: bold;
+    color: var(--primary-bg);
+    border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+
+.form-control, .form-select {
+    border-radius: var(--border-radius);
+    border-color: var(--border-color);
+    font-size: 13px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-bg);
+    box-shadow: none;
+}
+
+.btn {
+    border-radius: var(--border-radius);
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 6px 15px;
+}
+
+.btn-primary {
+    background-color: var(--primary-bg);
+    border-color: var(--primary-bg);
+}
+
+.btn-primary:hover {
+    background-color: var(--sidebar-hover);
+    border-color: var(--sidebar-hover);
+}
+
+.btn-success {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    border-color: var(--danger-color);
+}
+
+/* Data Grids / Tables */
+.table {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.table th {
+    background-color: var(--primary-bg);
+    color: var(--text-light);
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-color: var(--primary-bg);
+    white-space: nowrap;
+}
+
+.table-bordered th, .table-bordered td {
+    border: 1px solid var(--border-color);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0,0,0,0.02);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(15, 45, 82, 0.05);
+}
+
+.pagination .page-link {
+    color: var(--primary-bg);
+    border-radius: 0;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-bg);
+    border-color: var(--primary-bg);
+}
+
+/* 5. Custom Widgets */
+.kpi-card {
+    border-left: 4px solid var(--primary-bg);
+}
+
+.kpi-card.kpi-success {
+    border-left-color: var(--accent-color);
+}
+
+.kpi-card.kpi-danger {
+    border-left-color: var(--danger-color);
+}
+
+.kpi-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-bg);
+}
+
+.kpi-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: bold;
+}
+
+.badge {
+    border-radius: var(--border-radius);
+    padding: 5px 8px;
+    font-weight: normal;
+}
+
+/* Search Panel */
+.search-panel {
+    background-color: #F8F9FA;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}

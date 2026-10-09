@@ -1,0 +1,7 @@
+{
+  "publishProfile": "IIS-Production",
+  "configuration": "Release",
+  "runtime": "win-x64",
+  "publishOutput": ".\\publish\\api-single",
+  "iisPhysicalPath": "C:\\inetpub\\wwwroot\\fms-api"
+}
