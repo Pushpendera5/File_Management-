@@ -63,6 +63,24 @@ class MainActivity : FlutterActivity() {
 							true
 						}
 					}
+					"scanMediaFile" -> {
+						val path = call.argument<String>("path")
+						if (!path.isNullOrEmpty()) {
+							try {
+								android.media.MediaScannerConnection.scanFile(
+									applicationContext,
+									arrayOf(path),
+									arrayOf("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+									null
+								)
+								result.success(true)
+							} catch (_: Exception) {
+								result.success(false)
+							}
+						} else {
+							result.success(false)
+						}
+					}
 					else -> result.notImplemented()
 				}
 			}

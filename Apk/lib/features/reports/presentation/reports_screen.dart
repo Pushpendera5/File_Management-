@@ -153,7 +153,14 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
 
     if (file != null && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('📊 Report exported: ${file.path}'), backgroundColor: AppTheme.armyOlive),
+        SnackBar(
+          content: Text(
+            file.path.contains('/Download')
+                ? ' Report saved in Downloads: ${file.path.split('/').last}'
+                : ' Report exported: ${file.path}',
+          ),
+          backgroundColor: AppTheme.armyOlive,
+        ),
       );
     }
   }

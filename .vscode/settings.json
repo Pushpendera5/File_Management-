@@ -1,0 +1,5 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "dart.flutterSdkPath": "C:\\Users\\hp\\.puro\\envs\\ftims\\flutter",
+    "dart.sdkPath": "C:\\Users\\hp\\.puro\\envs\\ftims\\flutter\\bin\\cache\\dart-sdk"
+}

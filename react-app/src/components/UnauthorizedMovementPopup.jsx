@@ -73,76 +73,114 @@ export default function UnauthorizedMovementPopup() {
     };
   }, []);
 
+  // Auto-dismiss alert after 6 seconds so user is never blocked or interrupted
+  useEffect(() => {
+    if (!activeAlert) return;
+    const timer = setTimeout(() => {
+      setActiveAlert(null);
+    }, 6000);
+    return () => clearTimeout(timer);
+  }, [activeAlert]);
+
   if (!activeAlert) return null;
 
   return (
-    <>
-      <div 
-        className="modal-backdrop fade show" 
-        style={{ 
-          backgroundColor: 'rgba(15, 23, 42, 0.65)', 
-          backdropFilter: 'blur(4px)',
-          zIndex: 10050 
+    <div
+      style={{
+        position: 'fixed',
+        top: '16px',
+        right: '20px',
+        zIndex: 10500,
+        maxWidth: '430px',
+        width: 'calc(100% - 40px)',
+        pointerEvents: 'none',
+        animation: 'slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1)'
+      }}
+    >
+      <style>{`
+        @keyframes slideInRight {
+          from { transform: translateX(110%); opacity: 0; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+      `}</style>
+      <div
+        className="card shadow-lg border-0 border-start border-4 border-danger"
+        style={{
+          borderRadius: '12px',
+          backgroundColor: '#ffffff',
+          boxShadow: '0 10px 25px -5px rgba(220, 38, 38, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
+          pointerEvents: 'auto'
         }}
-      ></div>
-      <div 
-        className="modal fade show d-block" 
-        tabIndex="-1" 
-        style={{ zIndex: 10055 }}
       >
-        <div className="modal-dialog modal-dialog-centered">
-          <div className="modal-content shadow-lg border-0 border-top border-4 border-danger" style={{ borderRadius: '16px', overflow: 'hidden' }}>
-            <div className="modal-header bg-danger text-white py-3 px-4">
-              <h5 className="modal-title fw-bold d-flex align-items-center gap-2" style={{ fontFamily: 'Rajdhani', fontSize: '20px', letterSpacing: '0.5px' }}>
-                <i className="bi bi-shield-exclamation fs-4"></i> UNAUTHORIZED MOVEMENT DETECTED
-              </h5>
-              <button 
-                type="button" 
-                className="btn-close btn-close-white" 
-                onClick={() => setActiveAlert(null)}
-              ></button>
-            </div>
-            <div className="modal-body p-4 text-center">
-              <div className="rounded-circle bg-danger bg-opacity-10 text-danger d-inline-flex align-items-center justify-content-center mb-3" style={{ width: '70px', height: '70px' }}>
-                <i className="bi bi-exclamation-triangle-fill" style={{ fontSize: '2.4rem' }}></i>
-              </div>
-
-              <h5 className="fw-bold text-dark mb-3" style={{ fontSize: '17px' }}>
-                Security Violation Alert!
-              </h5>
-
-              <div className="alert alert-danger border-0 bg-danger bg-opacity-10 text-danger-emphasis py-3 px-3 mb-4 rounded-3 text-start small">
-                <p className="mb-1 fw-bold fs-6">
-                  File <span className="text-danger fw-bolder">"{activeAlert.srName}"</span> {activeAlert.armyNumber ? `(Army No: ${activeAlert.armyNumber})` : ''} is moving to location <span className="text-danger fw-bolder">"{activeAlert.locationName}"</span>.
-                </p>
-                <div className="mt-2 pt-2 border-top border-danger border-opacity-25 text-muted" style={{ fontSize: '12px' }}>
-                  This file is being moved without prior authorization or issue approval. Please investigate immediately.
-                </div>
-              </div>
-
-              <div className="d-flex justify-content-center gap-2">
-                <button 
-                  type="button" 
-                  className="btn btn-outline-secondary px-4 fw-bold"
-                  onClick={() => setActiveAlert(null)}
+        <div className="card-body p-3">
+          <div className="d-flex align-items-center justify-content-between mb-2">
+            <div className="d-flex align-items-center gap-2">
+              <span
+                className="badge bg-danger bg-opacity-10 text-danger p-0 d-flex align-items-center justify-content-center rounded-circle"
+                style={{ width: '28px', height: '28px' }}
+              >
+                <i className="bi bi-shield-exclamation fs-6"></i>
+              </span>
+              <div>
+                <h6
+                  className="fw-bold text-danger m-0"
+                  style={{ fontFamily: 'Rajdhani', fontSize: '15px', letterSpacing: '0.4px' }}
                 >
-                  Dismiss
-                </button>
-                <button 
-                  type="button" 
-                  className="btn btn-danger px-4 fw-bold"
-                  onClick={() => {
-                    setActiveAlert(null);
-                    navigate('/security/unauthorized-movement-log');
-                  }}
-                >
-                  <i className="bi bi-shield-check me-2"></i> View Security Log
-                </button>
+                  UNAUTHORIZED MOVEMENT
+                </h6>
+                <span className="text-muted" style={{ fontSize: '11px' }}>Real-time Security Alert</span>
               </div>
             </div>
+            <button
+              type="button"
+              className="btn-close"
+              style={{ fontSize: '11px' }}
+              onClick={() => setActiveAlert(null)}
+              title="Dismiss"
+            ></button>
+          </div>
+
+          <div
+            className="p-2 rounded bg-light border border-light-subtle mb-2 text-start"
+            style={{ fontSize: '12.5px' }}
+          >
+            <div className="fw-bold text-dark mb-1 text-truncate">
+              File: <span className="text-danger fw-bolder">{activeAlert.srName}</span>
+              {activeAlert.armyNumber && (
+                <span className="badge bg-secondary ms-1 fw-normal" style={{ fontSize: '10px' }}>
+                  {activeAlert.armyNumber}
+                </span>
+              )}
+            </div>
+            <div className="text-muted d-flex align-items-center gap-1" style={{ fontSize: '11.5px' }}>
+              <span>Moving to:</span>
+              <span className="fw-semibold text-dark text-truncate">{activeAlert.locationName}</span>
+            </div>
+          </div>
+
+          <div className="d-flex justify-content-end gap-2 pt-1">
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-secondary py-1 px-3 fw-semibold"
+              style={{ fontSize: '11.5px', borderRadius: '6px' }}
+              onClick={() => setActiveAlert(null)}
+            >
+              Dismiss
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm btn-danger py-1 px-3 fw-bold"
+              style={{ fontSize: '11.5px', borderRadius: '6px' }}
+              onClick={() => {
+                setActiveAlert(null);
+                navigate('/security/unauthorized-movement-log');
+              }}
+            >
+              <i className="bi bi-shield-check me-1"></i> View Log
+            </button>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

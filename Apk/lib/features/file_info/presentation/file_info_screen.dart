@@ -126,7 +126,11 @@ class _FileInfoScreenState extends ConsumerState<FileInfoScreen> {
     if (file != null && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Exported: ${file.path}'),
+          content: Text(
+            file.path.contains('/Download')
+                ? '✅ Saved in Downloads: ${file.path.split('/').last}'
+                : '✅ Exported: ${file.path}',
+          ),
           backgroundColor: AppTheme.armyOlive,
         ),
       );

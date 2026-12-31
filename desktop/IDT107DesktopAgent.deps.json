@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "IDT107DesktopAgent/1.0.0": {
+        "runtime": {
+          "IDT107DesktopAgent.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "IDT107DesktopAgent/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

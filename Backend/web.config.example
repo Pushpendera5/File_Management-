@@ -24,14 +24,14 @@
       <aspNetCore processPath=".\backaedn.exe" stdoutLogEnabled="false" stdoutLogFile=".\logs\stdout" hostingModel="InProcess">
         <environmentVariables>
           <environmentVariable name="ASPNETCORE_ENVIRONMENT" value="Production" />
-          <environmentVariable name="ConnectionStrings__DefaultConnection" value="Server=localhost;Database=RfidFMSDb;User Id=fms_app;Password=FmsApp#2026!SecureLogin;TrustServerCertificate=True;MultipleActiveResultSets=True" />
+          <environmentVariable name="ConnectionStrings__DefaultConnection" value="Server=localhost;Database=RfidFMSDb;User Id=fms_app;Password=CHANGE_THIS;TrustServerCertificate=True;MultipleActiveResultSets=True" />
           <environmentVariable name="Cors__AllowAnyOrigin" value="true" />
           <environmentVariable name="ReaderRuntime__RunIngressProcessorInWebApp" value="true" />
           <environmentVariable name="ReaderRuntime__RunFixedReaderConnectorInWebApp" value="false" />
           <environmentVariable name="RfidMovement__SameReaderFileCooldownSeconds" value="300" />
           <environmentVariable name="Jwt__Issuer" value="RfidFMS" />
           <environmentVariable name="Jwt__Audience" value="RfidFMS.Client" />
-          <environmentVariable name="Jwt__Secret" value="FMSProdAuthKey_2026_9wM3!kR7#pL2@tQ8$yV5^nB1" />
+          <environmentVariable name="Jwt__Secret" value="CHANGE_THIS_TO_A_RANDOM_SECRET_OF_32_PLUS_CHARS" />
         </environmentVariables>
       </aspNetCore>
     </system.webServer>

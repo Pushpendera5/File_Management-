@@ -17,11 +17,14 @@ export default function MainNav() {
 
   const [currentUser, setCurrentUser] = useState(null);
   const [requests, setRequests] = useState([]);
+  const [securityAlerts, setSecurityAlerts] = useState([]);
+  const [showSecurityDropdown, setShowSecurityDropdown] = useState(false);
   const [locations, setLocations] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [selectedIds, setSelectedIds] = useState(new Set());
   const [processing, setProcessing] = useState(false);
   const dropdownRef = useRef(null);
+  const securityDropdownRef = useRef(null);
 
   const AUTH_SESSION_KEY = 'ftims_session_authenticated';
 
@@ -100,6 +103,33 @@ export default function MainNav() {
 
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const loadSecurityAlerts = async () => {
+    try {
+      const rows = await api.security.unauthorizedMovements.list({ take: 15 });
+      const list = Array.isArray(rows) ? rows : (rows?.rows || []);
+      setSecurityAlerts(list);
+    } catch {
+      // Ignore background errors
+    }
+  };
+
+  useEffect(() => {
+    loadSecurityAlerts();
+    const secTimer = setInterval(loadSecurityAlerts, 5000);
+    return () => clearInterval(secTimer);
+  }, []);
+
+  useEffect(() => {
+    const handleSecurityClickOutside = (event) => {
+      if (securityDropdownRef.current && !securityDropdownRef.current.contains(event.target)) {
+        setShowSecurityDropdown(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleSecurityClickOutside);
+    return () => document.removeEventListener('mousedown', handleSecurityClickOutside);
   }, []);
 
   const handleLogout = () => {
@@ -288,6 +318,103 @@ export default function MainNav() {
       </div>
 
       <div className="d-flex align-items-center gap-2 px-3 py-2" style={{ whiteSpace: 'nowrap' }}>
+        {/* Security / Unauthorized Movement Notifications */}
+        <div className="position-relative" ref={securityDropdownRef}>
+          <button
+            type="button"
+            className="btn btn-link text-dark p-2 position-relative text-decoration-none border-0"
+            onClick={() => setShowSecurityDropdown(!showSecurityDropdown)}
+            style={{ outline: 'none', boxShadow: 'none' }}
+            title="Unauthorized Movement Alerts"
+          >
+            <i className={`bi bi-shield-exclamation fs-5 ${securityAlerts.length > 0 ? 'text-danger' : 'text-dark'}`}></i>
+            {securityAlerts.length > 0 && (
+              <span
+                className="position-absolute top-0 start-50 translate-middle badge rounded-circle bg-danger p-0 d-flex align-items-center justify-content-center"
+                style={{ fontSize: '9px', width: '16px', height: '16px', marginTop: '4px' }}
+              >
+                {securityAlerts.length > 99 ? '99+' : securityAlerts.length}
+              </span>
+            )}
+          </button>
+
+          {showSecurityDropdown && (
+            <div
+              className="position-absolute end-0 mt-2 card shadow-lg border-0"
+              style={{
+                width: '360px',
+                zIndex: 1060,
+                borderRadius: '12px',
+                overflow: 'hidden'
+              }}
+            >
+              <div className="card-header bg-danger text-white py-2 px-3 d-flex align-items-center justify-content-between">
+                <div className="d-flex align-items-center gap-2">
+                  <i className="bi bi-shield-exclamation fs-6"></i>
+                  <span className="fw-bold" style={{ fontFamily: 'Rajdhani', fontSize: '15px' }}>
+                    Unauthorized Movements
+                  </span>
+                </div>
+                <span className="badge bg-white text-danger fw-bold" style={{ fontSize: '11px' }}>
+                  {securityAlerts.length} Total
+                </span>
+              </div>
+              <div className="card-body p-0" style={{ maxHeight: '320px', overflowY: 'auto' }}>
+                {securityAlerts.length === 0 ? (
+                  <div className="text-center text-muted p-4 small">
+                    <i className="bi bi-shield-check text-success fs-3 d-block mb-1"></i>
+                    No unauthorized movements detected.
+                  </div>
+                ) : (
+                  <div className="list-group list-group-flush">
+                    {securityAlerts.slice(0, 8).map((alert, idx) => {
+                      const name = alert.srName ?? alert.SrName ?? alert.fileName ?? alert.FileName ?? 'Unknown File';
+                      const army = alert.armyNumber ?? alert.ArmyNumber ?? alert.fileNumber ?? alert.FileNumber ?? '';
+                      const loc = alert.locationName ?? alert.LocationName ?? alert.locationCode ?? alert.LocationCode ?? 'Unknown';
+                      const time = alert.eventDate ?? alert.EventDate ?? alert.dateTime ?? alert.CreatedOn ?? '';
+
+                      return (
+                        <div key={alert.id ?? alert.Id ?? idx} className="list-group-item list-group-item-action p-2 px-3 border-bottom text-start">
+                          <div className="d-flex justify-content-between align-items-start">
+                            <span className="fw-bold text-dark text-truncate" style={{ fontSize: '12.5px', maxWidth: '200px' }}>
+                              {name}
+                            </span>
+                            <span className="badge bg-danger bg-opacity-10 text-danger border border-danger-subtle" style={{ fontSize: '9.5px' }}>
+                              Unauthorized
+                            </span>
+                          </div>
+                          <div className="text-muted d-flex justify-content-between align-items-center mt-1" style={{ fontSize: '11px' }}>
+                            <span>Army No: <strong className="text-dark">{army || '-'}</strong></span>
+                            <span>Loc: <strong className="text-dark">{loc}</strong></span>
+                          </div>
+                          {time && (
+                            <div className="text-muted mt-1" style={{ fontSize: '10px' }}>
+                              <i className="bi bi-clock me-1"></i>{formatDateTime(time)}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+              <div className="card-footer bg-light p-2 text-center">
+                <button
+                  type="button"
+                  className="btn btn-sm btn-link text-danger fw-bold text-decoration-none p-0"
+                  style={{ fontSize: '12px' }}
+                  onClick={() => {
+                    setShowSecurityDropdown(false);
+                    navigate('/security/unauthorized-movement-log');
+                  }}
+                >
+                  View All in Security Log <i className="bi bi-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
         {isApprover && (
           <div className="position-relative" ref={dropdownRef}>
             <button

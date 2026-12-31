@@ -225,7 +225,11 @@ class InventoryScreen extends ConsumerWidget {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          file != null ? 'Excel saved:\n${file.path}' : 'Excel download failed.',
+          file != null
+              ? (file.path.contains('/Download')
+                  ? '✅ Excel saved in Downloads:\n${file.path.split('/').last}'
+                  : '✅ Excel saved:\n${file.path}')
+              : 'Excel download failed.',
         ),
         backgroundColor: file != null ? AppTheme.armyOlive : Colors.red,
         duration: const Duration(seconds: 4),

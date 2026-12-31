@@ -114,7 +114,7 @@ class InventoryController extends StateNotifier<InventoryState> {
         locations: locations,
         isSyncing: false,
         successMessage:
-            ' Sync complete: ${stats.inserted} records saved. Last Sync: ${DateTime.now().toString().split('.').first}',
+            '✅ Sync complete: ${stats.inserted} records saved. Last Sync: ${DateTime.now().toString().split('.').first}',
       );
       final sel = state.selectedLocation ?? (locations.isNotEmpty ? locations.first : null);
       if (sel != null) await selectLocationCountsOnly(sel);

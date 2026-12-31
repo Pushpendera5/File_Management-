@@ -159,7 +159,7 @@ class InventoryRepository {
     } on TimeoutException {
       throw StateError(
         'Sync timed out while downloading files. '
-        'Confirm handheld is on same WiFi and backend URL  is reachable.',
+        'Confirm handheld is on same WiFi and backend URL (e.g. http://192.168.1.49:81) is reachable.',
       );
     } on ApiException catch (error) {
       final code = error.statusCode == null ? '' : ' (HTTP ${error.statusCode})';

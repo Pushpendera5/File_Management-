@@ -9,8 +9,6 @@ class ApiClient {
       _dio = Dio(
         BaseOptions(
           baseUrl: _normalizeBaseUrl(baseUrl),
-          connectTimeout: const Duration(minutes: 5),
-          receiveTimeout: null,
           headers: const {'Content-Type': 'application/json'},
         ),
       );

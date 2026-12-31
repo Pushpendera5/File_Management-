@@ -214,6 +214,45 @@ export default function ModifyFile() {
           setIsSubmittingApproval(false);
           return;
         }
+
+        try {
+          const pendingList = await api.approvalRequests.list({ take: 2000 });
+          if (Array.isArray(pendingList)) {
+            const pendingDuplicate = pendingList.find((r) => {
+              const status = String(r.status ?? r.Status ?? '').toLowerCase();
+              if (status !== 'pending') return false;
+
+              const reqType = String(r.requestType ?? r.RequestType ?? '').toLowerCase();
+              if (reqType !== 'modification') return false;
+
+              const reqArmy = String(r.armyNumber ?? r.ArmyNumber ?? r.fileNumber ?? r.FileNumber ?? '').trim().toLowerCase();
+              const curArmy = String(selectedFileSnapshot.armyNumber || selectedFileSnapshot.fileNumber || '').trim().toLowerCase();
+              if (reqArmy && curArmy && reqArmy === curArmy) return false;
+
+              let payload = null;
+              try {
+                const rawJson = r.payloadJson ?? r.PayloadJson;
+                payload = typeof rawJson === 'string' ? JSON.parse(rawJson) : rawJson;
+              } catch (_) {}
+
+              if (!payload) return false;
+              const updateData = payload.updatePayload || payload.UpdatePayload || payload.newValues || payload.NewValues;
+              if (!updateData) return false;
+
+              const pendingTag = String(updateData.rfidTagId || updateData.RfidTagId || updateData.epcNumber || updateData.EpcNumber || '').trim();
+              return pendingTag.toLowerCase() === targetTag.toLowerCase();
+            });
+
+            if (pendingDuplicate) {
+              const dupArmy = pendingDuplicate.armyNumber ?? pendingDuplicate.ArmyNumber ?? pendingDuplicate.fileNumber ?? pendingDuplicate.FileNumber ?? 'another file';
+              setErrorMsg(`Cannot submit: RFID Tag ID '${targetTag}' is already queued in a pending approval request for File (${dupArmy}). Please use a unique RFID tag.`);
+              setIsSubmittingApproval(false);
+              return;
+            }
+          }
+        } catch (checkErr) {
+          console.warn('Unable to pre-check pending approvals on client side:', checkErr);
+        }
       }
 
       const currentUser = JSON.parse(localStorage.getItem('ftims_user') || '{}');
