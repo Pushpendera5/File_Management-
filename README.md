@@ -158,4 +158,4 @@ For a demonstration, quotation or customisation, contact the repository owner th
 
 ## Licence
 
-Designed and developed by Daphne Systems Private Limited. No open-source licence is granted. Contact the owner for permission to use, copy or distribute this software. Third-party SDKs and libraries remain under their own licences.
+Designed and developed by Pushpendra sachan. No open-source licence is granted. Contact the owner for permission to use, copy or distribute this software. Third-party SDKs and libraries remain under their own licences.
