@@ -62,3 +62,10 @@ uhf18win.jar
 # RFID SDK DLLs (Basic.dll, UHFReader18.dll) are intentionally tracked.
 !/Backend/IDT107 New Application/Idt 107 driver.exe
 !/Backend/IDT107 New Application/ReaderUtility107.exe
+
+# ===== Database scripts (kept private, supplied separately) =====
+*.sql
+*.mdf
+*.ldf
+*.bacpac
+*.dacpac

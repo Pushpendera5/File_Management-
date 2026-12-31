@@ -90,7 +90,7 @@ The integrations use the vendor SDKs included in this repository. Other reader m
 
 ### 1. Database
 
-Run [`Backend/database/schema.sql`](Backend/database/schema.sql) on SQL Server. It creates the `RfidFMSDb` database. Create the first administrator account as part of installation.
+The database scripts are not included in this repository. They are supplied with a licensed installation. Contact the owner to obtain them.
 
 ### 2. Configuration
 
